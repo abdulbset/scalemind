@@ -1,0 +1,117 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id              String   @id @default(uuid()) @db.Uuid
+  fullName        String
+  email           String
+  phone           String
+  companyName     String?
+  serviceInterest String
+  budgetRange     String?
+  message         String
+  status          String   @default("new")
+  createdAt       DateTime @default(now()) @db.Timestamptz
+
+  @@map("leads")
+}
+
+model PaymentRequest {
+  id              String   @id @default(uuid()) @db.Uuid
+  fullName        String
+  email           String
+  phone           String
+  companyName     String?
+  selectedPackage String
+  amount          Decimal  @db.Decimal(12, 2)
+  currency        String   @default("SAR")
+  paymentMethod   String
+  notes           String?
+  status          String   @default("pending")
+  createdAt       DateTime @default(now()) @db.Timestamptz
+
+  @@map("payment_requests")
+}
+
+model Service {
+  id            String   @id @default(uuid()) @db.Uuid
+  titleEn       String
+  titleAr       String
+  slug          String   @unique
+  descriptionEn String
+  descriptionAr String
+  benefitsEn    String[]
+  benefitsAr    String[]
+  icon          String?
+  createdAt     DateTime @default(now()) @db.Timestamptz
+
+  @@map("services")
+}
+
+model CaseStudy {
+  id          String   @id @default(uuid()) @db.Uuid
+  titleEn     String
+  titleAr     String
+  slug        String   @unique
+  clientName  String
+  industryEn  String
+  industryAr  String
+  challengeEn String
+  challengeAr String
+  solutionEn  String
+  solutionAr  String
+  resultsEn   String
+  resultsAr   String
+  imageUrl    String?
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  @@map("case_studies")
+}
+
+model BlogPost {
+  id         String   @id @default(uuid()) @db.Uuid
+  titleEn    String
+  titleAr    String
+  slug       String   @unique
+  excerptEn  String
+  excerptAr  String
+  contentEn  String
+  contentAr  String
+  coverImage String?
+  published  Boolean  @default(false)
+  createdAt  DateTime @default(now()) @db.Timestamptz
+
+  @@map("blog_posts")
+}
+
+model Testimonial {
+  id         String   @id @default(uuid()) @db.Uuid
+  clientName String
+  company    String?
+  quoteEn    String
+  quoteAr    String
+  rating     Int
+  createdAt  DateTime @default(now()) @db.Timestamptz
+
+  @@map("testimonials")
+}
+
+model Admin {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String?
+  email        String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  @@map("admins")
+}
